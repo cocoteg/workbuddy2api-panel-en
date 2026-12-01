@@ -9,7 +9,7 @@ import {
 import type { ApiKey } from './types'
 
 const key = (over: Partial<ApiKey> = {}): ApiKey => ({
-  id: 'k1', name: '张三', secret: 'sk-AbCdEfGhIjKlMnOpQrStUvWxYz0123456', enabled: true, created_at: '2026-10-20T00:00:00Z',
+  id: 'k1', name: '张三', secret: 'test-key-0123456789abcdef', enabled: true, created_at: '2026-10-20T00:00:00Z',
   daily_limit: {}, total_limit: {}, used: { requests: 0, tokens: 0, credits: 0 }, today: { requests: 0, tokens: 0, credits: 0 },
   expired: false, ...over,
 })
@@ -24,7 +24,7 @@ describe('keyStatus', () => {
 
 describe('maskSecret', () => {
   it('遮住中间', () => {
-    expect(maskSecret('sk-AbCdEfGhIjKlMnOpQrStUvWxYz0123456')).toBe('sk-AbCd••••3456')
+    expect(maskSecret('test-key-0123456789abcdef')).toBe('test-ke••••cdef')
     expect(maskSecret('sk-short')).toBe('sk-••••')
   })
 })
